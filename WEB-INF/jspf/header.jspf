@@ -1,0 +1,29 @@
+
+<%@ page import="jakarta.servlet.http.HttpSession" %>
+<%
+    String ctx = request.getContextPath();
+
+    HttpSession currentSession = request.getSession(false);
+
+    String currentRole = "";
+    String currentEmail = "";
+    String currentName = "";
+
+    if (currentSession != null) {
+        Object roleObj = currentSession.getAttribute("userRole");
+        Object emailObj = currentSession.getAttribute("userEmail");
+        Object nameObj = currentSession.getAttribute("userName");
+
+        if (roleObj != null) {
+            currentRole = roleObj.toString();
+        }
+
+        if (emailObj != null) {
+            currentEmail = emailObj.toString();
+        }
+
+        if (nameObj != null) {
+            currentName = nameObj.toString();
+        }
+    }
+%>

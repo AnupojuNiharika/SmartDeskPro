@@ -1,0 +1,7 @@
+<%@ include file="/WEB-INF/jspf/header.jspf" %><%@ page import="java.util.*" %>
+<!DOCTYPE html><html><head>
+<link rel="stylesheet"
+      href="${pageContext.request.contextPath}/assets/style.css"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard</title><link rel="stylesheet" href="<%=ctx%>/assets/style.css"></head><body><nav class="nav"><a class="brand" href="<%=ctx%>/dashboard">SmartDeskPro</a><div class="navlinks">Hi, <%=currentName%> · <a href="<%=ctx%>/logout">Logout</a></div></nav><main class="container"><section class="hero"><h1>Your helpdesk</h1><p class="muted">Create a request and follow its progress.</p><a class="btn" href="<%=ctx%>/create-ticket.jsp">+ Create ticket</a></section>
+<% if(request.getParameter("created")!=null){ %><p class="success">Ticket created: <%=request.getParameter("created")%></p><% } %>
+<section class="card"><h2>My tickets</h2><div class="tablewrap"><table><tr><th>Ticket</th><th>Title</th><th>Priority</th><th>Status</th><th>Created</th></tr>
+<% List<Map<String,Object>> ts=(List<Map<String,Object>>)request.getAttribute("tickets"); if(ts==null||ts.isEmpty()){ %><tr><td colspan="5">No tickets yet.</td></tr><% } else for(Map<String,Object> t:ts){ %><tr><td><a href="<%=ctx%>/ticket?id=<%=t.get("id")%>"><%=t.get("ticket_number")%></a></td><td><%=t.get("title")%></td><td><%=t.get("priority")%></td><td><span class="pill"><%=t.get("status")%></span></td><td><%=t.get("created_at")%></td></tr><% } %></table></div></section></main></body></html>
